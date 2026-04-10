@@ -1,0 +1,157 @@
+<!-- TODO TU CÓDIGO ANTERIOR SE MANTIENE IGUAL HASTA EL FINAL -->
+<!-- SOLO AGREGO MÁS COSAS ABAJO 👇 -->
+
+<!-- NUEVA SECCIÓN: BOTONES LOCOS -->
+<section class="fade">
+<h2>🎮 Botones para Xime 🎮</h2>
+
+<div class="card">
+<button onclick="cambiarColor()">Cambiar color 💗</button>
+<button onclick="lluvia()">Lluvia de amor 💕</button>
+<button onclick="vibrar()">Modo dramático 😭</button>
+<button onclick="modoOscuro()">Modo oscuro 🌙</button>
+<button onclick="mensajeRandom()">Mensaje random ✨</button>
+
+<p id="randomMsg"></p>
+</div>
+</section>
+
+<!-- NUEVA SECCIÓN: CONTADOR -->
+<section class="fade">
+<h2>⏳ Tiempo siendo amigas ⏳</h2>
+<div class="card">
+<p id="contador"></p>
+</div>
+</section>
+
+<!-- NUEVA SECCIÓN: QUIZ -->
+<section class="fade">
+<h2>❓ Qué tanto me conoces ❓</h2>
+
+<div class="card">
+<p>¿Color favorito de Xime?</p>
+<button onclick="respuesta('mal')">Azul</button>
+<button onclick="respuesta('bien')">Rosa 💗</button>
+<button onclick="respuesta('mal')">Negro</button>
+<p id="quiz"></p>
+</div>
+
+</section>
+
+<!-- NUEVA SECCIÓN: SORPRESA -->
+<section class="fade">
+<h2>🎁 Sorpresa 🎁</h2>
+<div class="card">
+<button onclick="mostrarSorpresa()">NO OPRIMAS 😳</button>
+<p id="sorpresa"></p>
+</div>
+</section>
+
+<!-- NUEVA SECCIÓN: MINI JUEGO -->
+<section class="fade">
+<h2>🏓 Mini juego ping pong 🏓</h2>
+<div class="card">
+<p>Haz clic rápido 😭</p>
+<button onclick="sumar()">CLICK</button>
+<p>Puntos: <span id="puntos">0</span></p>
+</div>
+</section>
+
+<!-- NUEVO SCRIPT -->
+<script>
+
+// CAMBIAR COLOR
+function cambiarColor() {
+    document.body.style.background = "linear-gradient(to bottom, #ffb3d9, #ffffff)";
+}
+
+// LLUVIA DE CORAZONES
+function lluvia() {
+    for (let i = 0; i < 30; i++) {
+        let corazon = document.createElement("div");
+        corazon.innerHTML = "💖";
+        corazon.style.position = "fixed";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.top = "-10px";
+        corazon.style.fontSize = "20px";
+        document.body.appendChild(corazon);
+
+        let bajar = setInterval(() => {
+            corazon.style.top = (corazon.offsetTop + 5) + "px";
+            if (corazon.offsetTop > window.innerHeight) {
+                corazon.remove();
+                clearInterval(bajar);
+            }
+        }, 30);
+    }
+}
+
+// VIBRAR
+function vibrar() {
+    document.body.style.transform = "translate(5px)";
+    setTimeout(() => {
+        document.body.style.transform = "translate(-5px)";
+    }, 100);
+}
+
+// MODO OSCURO
+let oscuro = false;
+function modoOscuro() {
+    if (!oscuro) {
+        document.body.style.background = "#111";
+        document.body.style.color = "white";
+        oscuro = true;
+    } else {
+        location.reload();
+    }
+}
+
+// MENSAJES RANDOM
+function mensajeRandom() {
+    let mensajes = [
+        "Eres perfecta 💖",
+        "Xime eres arte 😭",
+        "Te amo demasiado 💕",
+        "La más linda del mundo 🌸",
+        "Rihanna estaría orgullosa de ti 🔥"
+    ];
+
+    let random = mensajes[Math.floor(Math.random() * mensajes.length)];
+    document.getElementById("randomMsg").innerHTML = random;
+}
+
+// CONTADOR (cambia fecha si quieres)
+let inicio = new Date("2022-01-01");
+
+setInterval(() => {
+    let ahora = new Date();
+    let diff = ahora - inicio;
+
+    let dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("contador").innerHTML =
+    dias + " días siendo mejores amigas 💖";
+}, 1000);
+
+// QUIZ
+function respuesta(tipo) {
+    if (tipo === "bien") {
+        document.getElementById("quiz").innerHTML = "Correcto 😭💗 obvio ROSA";
+    } else {
+        document.getElementById("quiz").innerHTML = "NOOO 😡 inténtalo otra vez";
+    }
+}
+
+// SORPRESA
+function mostrarSorpresa() {
+    document.getElementById("sorpresa").innerHTML =
+    "TE AMOOOO XIME 😭💖 ERES MI PERSONA FAVORITA";
+}
+
+// JUEGO
+let puntos = 0;
+function sumar() {
+    puntos++;
+    document.getElementById("puntos").innerHTML = puntos;
+}
+
+</script>
